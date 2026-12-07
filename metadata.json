@@ -1,0 +1,6 @@
+{
+  "name": "Deadsector: Dark Quarantine",
+  "description": "Gritty tactical remix of Deadsector — a procedural 3D zombie survival roguelike with weathered survivalist characters, local co-op, and precision swept 3D hitbox detection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

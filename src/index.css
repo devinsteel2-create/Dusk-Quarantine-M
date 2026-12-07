@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #090a0d;
+    --bg-surface: #13161b;
+    --bg-inset: #0d0f13;
+    --border-hairline: rgba(180, 168, 148, 0.16);
+    --text-primary: #e6e0d6;
+    --text-muted: #9b9386;
+    --accent-ember: #c2410c;
+    --accent-amber: #d97706;
+    --accent-blood: #b91c1c;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: 'Oswald', system-ui, sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tactical-plate {
+  background-color: rgba(16, 18, 23, 0.9);
+  border: 1px solid rgba(180, 168, 148, 0.18);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.tactical-plate-soft {
+  background-color: rgba(24, 27, 34, 0.88);
+  border: 1px solid rgba(180, 168, 148, 0.16);
+}
+
+.tactical-inset {
+  background-color: rgba(10, 12, 16, 0.86);
+  border: 1px solid rgba(180, 168, 148, 0.12);
+}
+
+@keyframes dmg-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0px) scale(0.78);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -36px) scale(0.92);
+  }
+}
+
+.animate-dmg-rise {
+  animation: dmg-rise 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dmg-rise {
+    animation-duration: 0.15s;
+  }
+}
+
+/* Custom subtle dark scrollbars for barracks & dossier modals */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 12, 16, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(155, 147, 134, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(155, 147, 134, 0.45);
+}
